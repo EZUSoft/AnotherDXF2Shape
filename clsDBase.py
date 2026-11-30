@@ -16,46 +16,49 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
+# ...
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
 from osgeo import ogr
 import locale
@@ -68,27 +71,27 @@ from qgis.core import (
 )
 
 try:
-
+# ...
     from .fnc4all import *
     from .fnc4ADXF2Shape import *
 except ImportError:
-
+# ...
     from fnc4all import *
     from fnc4ADXF2Shape import *
 
     
 def tr(message):
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     return QCoreApplication.translate('clsDXFTools', message)
     
 
@@ -106,8 +109,8 @@ def ZahlTextSplit(zt):
             else:
                 z = z + c
         f = float(z)
-    except:
-
+    except (ValueError, TypeError):
+# ...
         pass
     return f, t  
 
@@ -131,7 +134,7 @@ def fnctxtOGRtoQGIS(cArt):
         return 7 
     if cArt == 9:
         return 6 
-
+# ...
     if cArt == 10:
         return 2 
     if cArt == 11:
@@ -141,8 +144,8 @@ def fnctxtOGRtoQGIS(cArt):
         
 
 def trennArtDaten(ArtDaten):
-
-
+# ...
+# ...
     sDaten = ""
     sArt = ""
     inDaten = False
@@ -158,11 +161,11 @@ def trennArtDaten(ArtDaten):
     
 
 def csvSplit(csvZeile, trenn=',', tKenn='"', tKennDel=True, bOnlyFirst=False):
-
-
-
+# ...
+# ...
+# ...
     
-
+# ...
 
     inString = False
     mask = ""
@@ -196,17 +199,17 @@ def csvSplit(csvZeile, trenn=',', tKenn='"', tKennDel=True, bOnlyFirst=False):
 
 
 def splitText(fText, TxtType):
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
     underline = False
     bs = False
@@ -224,16 +227,16 @@ def splitText(fText, TxtType):
     aktSize = None
     
     if TxtType == "TEXT" or TxtType == "UNDEF":
-
-
-
-
+# ...
+# ...
+# ...
+# ...
         if "%%u".upper() in aktText.upper():
             underline = True
             aktText = aktText.replace('%%u', '').replace('%%U', '')
         
-
-
+# ...
+# ...
         aktText = aktText.replace('%%d', '°')  
         aktText = aktText.replace('%%p', '±')
         aktText = aktText.replace('%%c', 'Ø')
@@ -243,7 +246,7 @@ def splitText(fText, TxtType):
     
     if TxtType == "MTEXT" or TxtType == "UNDEF":
         aktText = DecodeDXFUTF(aktText)
-
+# ...
         aktText = aktText.replace('%%d', '°')  
         aktText = aktText.replace('%%p', '±')
         aktText = aktText.replace('%%c', 'Ø')
@@ -251,10 +254,10 @@ def splitText(fText, TxtType):
         aktText = aktText.replace('%%P', '±')
         aktText = aktText.replace('%%C', 'Ø')
         
-
-
+# ...
+# ...
         for c in aktText:
-
+# ...
             if bs and c.upper() == 'H':  
                 c = ''
                 ignor = True
@@ -298,9 +301,9 @@ def splitText(fText, TxtType):
                 inIngnorieren = True 
                 delSemi = True
                 
-
-
-
+# ...
+# ...
+# ...
             if bs and c == 'P':  
                 ignor = True
                 c = "\n"  
@@ -319,7 +322,7 @@ def splitText(fText, TxtType):
                 ignor = True
             if c == '\\':
                 if bs:
-
+# ...
                     uText = uText + '\\\\'
                     bs = False
                 else:
@@ -348,7 +351,7 @@ def splitText(fText, TxtType):
     return aktText, underline, font, FlNum, aktSize, color
 
  
-
+# ...
 def ShapeCodepage2Utf8(OrgShpDat, TargetShpDat, OrgCodePage):
     TargetCodePage = "utf8"
     if OrgCodePage == "System":
@@ -358,7 +361,7 @@ def ShapeCodepage2Utf8(OrgShpDat, TargetShpDat, OrgCodePage):
     oLayer.setProviderEncoding(OrgCodePage)
     oLayer.dataProvider().setEncoding(OrgCodePage)
     
-
+# ...
     if myQGIS_VERSION_INT() < 31003:
         zLayer = QgsVectorFileWriter.writeAsVectorFormat(
             oLayer, TargetShpDat, TargetCodePage, oLayer.crs(), "ESRI Shapefile"
@@ -373,7 +376,7 @@ def ShapeCodepage2Utf8(OrgShpDat, TargetShpDat, OrgCodePage):
 
 
 def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4Tab=' '):
-
+# ...
 
     if sCharSet == "System":
         sCharSet = locale.getdefaultlocale()[1]
@@ -393,8 +396,8 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
         layer = source.GetLayerByName(gpkgTable)
         if layer is None:
             source.Destroy()
-
-
+# ...
+# ...
             hinweislog(tr('ogr: layer not found: ') + inpDat + '(' + gpkgTable + ')')
             return
     
@@ -413,7 +416,7 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
         addFehler(tr("missing field 'ogr_style': ") + inpDat)
         return
     
-
+# ...
     layer.CreateField(ogr.FieldDefn('font', ogr.OFTString))
     layer.CreateField(ogr.FieldDefn('angle', ogr.OFTReal))    
     layer.CreateField(ogr.FieldDefn('size', ogr.OFTReal))
@@ -439,12 +442,12 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
             TxtType = "UNDEF"
             SubClass = feature.GetField('SubClasses')
             if SubClass is None:
-
+# ...
                 if sOutForm == "SHP":
                     addHinweis(tr("missing field 'SubClasses' in: ") + inpDat)
             else:
-
-
+# ...
+# ...
                 if SubClass.find("AcDbMText") >= 0:
                     TxtType = "MTEXT" 
                 if SubClass.find("AcDbText") >= 0:
@@ -467,28 +470,28 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
 
             else:
                 sArt, sDaten = trennArtDaten(att)
-
-
-
+# ...
+# ...
+# ...
 
                 params = csvSplit(sDaten)
                 for param in params:
-
+# ...
                     arr = csvSplit(param, ":", None, None, True)
-
+# ...
                     if len(arr) == 2:
                         f = arr[0] 
                         w = arr[1]
-
+# ...
 
                         if f == "c":
-
+# ...
                             if w == "#ffffff":
                                 w = "#f0f0f0"
                             feature.SetField('color', w[:7])
                         if f == "fc":
-
-
+# ...
+# ...
                             if w == "#000000":
                                 w = "#f0f0f0"
                             feature.SetField('fcolor', w[:7])
@@ -504,37 +507,37 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
                                 feature.SetField('anchor', fnctxtOGRtoQGIS(int(w)))
                         if f == "s":
                             z, t = ZahlTextSplit(w)
-
+# ...
                             feature.SetField('size', z)
                             feature.SetField('size_u', t)
                             
-
+# ...
                         if f == "dx":
                             z, t = ZahlTextSplit(w)
-
+# ...
                             feature.SetField('dx', z)
                             feature.SetField('dx_u', t)                       
                         if f == "dy":
                             z, t = ZahlTextSplit(w)
-
+# ...
                             feature.SetField('dy', z)
                             feature.SetField('dy_u', t)                                         
                         
                         if f == "t":
-
-
-
-
+# ...
+# ...
+# ...
+# ...
                             dummy = 1
 
                     else:
-
-
-
+# ...
+# ...
+# ...
                         addFehler(tr("incomplete field 'ogr_style': ") + tryDecode(param, sCharSet))
                     
                     if sArt == "LABEL":
-
+# ...
                         AktText = feature.GetField('Text')
                         if AktText is None:
                             addHinweis(tr('missing Text: ') + inpDat)
@@ -542,7 +545,7 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
                             dummy = AktText
                             AktText = ""
                             bDecodeError = False
-
+# ...
                             for c in dummy:
                                 if ord(c) > 54000:
                                     c = "?"
@@ -554,7 +557,7 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
                                 else:
                                     addFehler(tr("Wrong char in 'ogr_style' at EntityHandle: ") + aktHandle + tr(" (Check your choose charset)") + tryDecode(dummy, sCharSet)) 
 
-
+# ...
                             if bFormat:
                                 t, underline, font, FlNum, aktSize, color = splitText(AktText, TxtType)
                                 t = t.replace('^I', txtErsatz4Tab)
@@ -564,19 +567,19 @@ def attTableEdit(sOutForm, inpDat, bFormat, sCharSet, gpkgTable=None, txtErsatz4
                                 if not aktSize is None:
                                     feature.SetField('size', aktSize)
                                 
-
+# ...
                                 if (color != ""):
                                     try:
                                         color = hex(int(color[1:])).replace('0x', '#') 
-
+# ...
                                         if color == "#ffffff":
                                             color = "#f0f0f0"                                        
                                         feature.SetField('color', color)
                                     except:
                                         feature.SetField('color', '#FEHLER#')
                                 
-
-
+# ...
+# ...
                                 if (font != ""):
                                     afont = font.split('|')
                                     for p in afont:

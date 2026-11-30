@@ -16,37 +16,39 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
 from random import randrange
 from shutil import copyfile
@@ -65,14 +67,14 @@ from qgis.PyQt.QtSql import QSqlDatabase, QSqlQuery, QSqlError
 from qgis.PyQt import uic
 
 try:
-
+# ...
     from .qt_compat import QT6, QGIS3, QGIS4, QGIS_VERSION_INT,  MsgBox_Yes, MsgBox_No
     from .fnc4all import *
     from .fnc4ADXF2Shape import *
     from .clsDBase import *
     from .TransformTools import *
 except ImportError:
-
+# ...
     from qt_compat import QT6, QGIS3, QGIS4, QGIS_VERSION_INT,  MsgBox_Yes, MsgBox_No
     from fnc4all import *
     from fnc4ADXF2Shape import *
@@ -80,20 +82,20 @@ except ImportError:
     from TransformTools import *
 
 
-
-
-
+# ...
+# ...
+# ...
 
 def _safe_ogr_geometry(value):
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     import re
     allowed = re.compile(
         r"^(LIKE\s+'%[A-Z]+%'|=\s+'GEOMETRYCOLLECTION')$",
@@ -107,10 +109,10 @@ def _safe_ogr_geometry(value):
 
 
 def _safe_nlt(value):
-
-
-
-
+# ...
+# ...
+# ...
+# ...
     import re
     if not re.fullmatch(r'[A-Z]+', value.strip(), re.IGNORECASE):
         raise ValueError(
@@ -121,22 +123,22 @@ def _safe_nlt(value):
 
 
 
+# ...
 
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 _SHP_SQL_POINT = '-sql "select *, ogr_style from entities where OGR_GEOMETRY LIKE \'%POINT%\'"'
 _SHP_SQL_LINE  = '-sql "select *, ogr_style from entities where OGR_GEOMETRY LIKE \'%LINE%\'"'
 _SHP_SQL_POLY  = '-sql "select *, ogr_style from entities where OGR_GEOMETRY LIKE \'%POLYGON%\'"'
 _SHP_SQL_GC    = '-sql "select *, ogr_style from entities where OGR_GEOMETRY = \'GEOMETRYCOLLECTION\'"'
+# ...
 
-
-
-
+# ...
+# ...
 _OGR_SQL_LOOKUP = {
     "P" : ("-nlt POINT",      _SHP_SQL_POINT),
     "L" : ("-nlt LINESTRING", _SHP_SQL_LINE),
@@ -148,45 +150,45 @@ _OGR_SQL_LOOKUP = {
     "cL": ("-nlt LINESTRING", _SHP_SQL_GC),
     "cF": ("-nlt POLYGON",    _SHP_SQL_GC),
 }
-
+# ...
 
 
 def tr(message):
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     return QCoreApplication.translate('clsDXFTools', message)
 
 
 def EditQML(datname):
-
+# ...
     with open(datname, 'r') as file:
         filedata = file.read()
 
-
+# ...
     filedata = filedata.replace('labelsEnabled="0"', 'labelsEnabled="1"')
 
-
+# ...
     with open(datname, 'w') as file:
         file.write(filedata)
 
 
 def labelingDXF(qLayer, bFormatText, bUseColor4Point, dblFaktor):       
-
+# ...
     qLayer.setCustomProperty("labeling", "pal")
     qLayer.setCustomProperty("labeling/displayAll", "true")
     qLayer.setCustomProperty("labeling/enabled", "true")
     
     if bFormatText:
-
+# ...
         qLayer.setCustomProperty("labeling/fieldName", "plaintext")
         qLayer.setCustomProperty("labeling/dataDefined/Underline", "1~~1~~\"underline\"~~")
         qLayer.setCustomProperty("labeling/dataDefined/Bold", "1~~1~~\"bold\"~~")  
@@ -197,7 +199,7 @@ def labelingDXF(qLayer, bFormatText, bUseColor4Point, dblFaktor):
     if bUseColor4Point:
         qLayer.setCustomProperty("labeling/dataDefined/Color", "1~~1~~\"color\"~~") 
         
-
+# ...
     sf = "%.1f" % dblFaktor
     sf = "1~~1~~" + sf + " * \"size\"~~"
     qLayer.setCustomProperty("labeling/dataDefined/Size", sf) 
@@ -208,13 +210,13 @@ def labelingDXF(qLayer, bFormatText, bUseColor4Point, dblFaktor):
     qLayer.setCustomProperty("labeling/dataDefined/Rotation", "1~~1~~\"angle\"~~")
     qLayer.setCustomProperty("labeling/dataDefined/OffsetQuad", "1~~1~~\"anchor\"~~")
     
-
-
+# ...
+# ...
     sf = "%.1f" % dblFaktor
     sf = sf + " * \"size\""
     qLayer.setCustomProperty("labeling/dataDefined/OffsetXY", "1~~1~~array(\"dx\"+" + sf + "/4*sin(if(\"angle\" is NULL,0,\"angle\")*pi()/180),-\"dy\"+" + sf + "/4*cos(if(\"angle\" is NULL,0,\"angle\")*pi()/180))~~")
 
-
+# ...
     qLayer.setCustomProperty("labeling/obstacle", "false")
     qLayer.setCustomProperty("labeling/placement", "1")
     qLayer.setCustomProperty("labeling/placementFlags", "0")
@@ -223,22 +225,22 @@ def labelingDXF(qLayer, bFormatText, bUseColor4Point, dblFaktor):
     qLayer.removeCustomProperty("labeling/ddProperties")
 
 
-def kat4Layer(layer, bUseColor4Line, bUseColor4Poly):
-
+def kat4Layer(layer, bUseColor4Line, bUseColor4Poly, bTransp):
+# ...
     fni = layer.dataProvider().fieldNameIndex('Layer')
     unique_values = layer.dataProvider().uniqueValues(fni)
 
     symbol_layer = None
-
+# ...
     categories = []
     for AktLayerNam in unique_values:
         if AktLayerNam == NULL:
             AktLayerNam = ""  
         
-
+# ...
         symbol = QgsSymbol.defaultSymbol(layer.geometryType())
         
-
+# ...
         layer_style = {}
         if layer.geometryType() == 1 and bUseColor4Line:
             layer_style["color_dd_active"] = "1"
@@ -255,29 +257,29 @@ def kat4Layer(layer, bUseColor4Line, bUseColor4Poly):
             layer_style['outline'] = '1, 234, 3'
             symbol_layer = QgsSimpleFillSymbolLayer.create(layer_style)
         
+# ...
+        layer.setOpacity(bTransp)
 
-        layer.setOpacity(0.5)
-
-
+# ...
         if symbol_layer is not None:
             symbol.changeSymbolLayer(0, symbol_layer)
         
-
+# ...
         if layer.geometryType() == 0:
             symbol.setSize(0.1)
 
-
+# ...
         category = QgsRendererCategory(AktLayerNam, symbol, AktLayerNam)
-
+# ...
         categories.append(category)
 
-
+# ...
     renderer = QgsCategorizedSymbolRenderer('Layer', categories)
-
+# ...
     return renderer
 
 def DelShapeDatBlock (shpDat):
-
+# ...
     try:
         rest=shpDat 
         os.remove(shpDat)
@@ -329,11 +331,11 @@ def DelZielDateien(delDatArr, sOutForm):
 def ProjDaten4Dat(AktDXFDatNam, bCol, bLayer, bZielSave, sOutForm):
     pList1 = ("P", "L", "F")
 
-
+# ...
     o1=" --config DXF_TRANSLATE_ESCAPE_SEQUENCES FALSE --config DXF_MERGE_BLOCK_GEOMETRIES FALSE --config DXF_INLINE_BLOCKS TRUE "
 
     pList2 = ("eP", "eL", "eF", "cP", "cL", "cF")
-
+# ...
     o2=" --config DXF_TRANSLATE_ESCAPE_SEQUENCES FALSE --config DXF_MERGE_BLOCK_GEOMETRIES TRUE --config DXF_INLINE_BLOCKS TRUE "
     
     (dummy,ProjektName) = os.path.split(AktDXFDatNam)
@@ -361,28 +363,28 @@ def ProjDaten4Dat(AktDXFDatNam, bCol, bLayer, bZielSave, sOutForm):
     
     return AktList,AktOpt,ProjektName, Kern
 
-def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, sCharSet,  bCol, bLayer, bFormatText, bUseColor4Point, bUseColor4Line, bUseColor4Poly, dblFaktor, chkTransform, DreiPassPunkte, bGen3D, txtErsatz4Tab, bRawCode ):    
-
+def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, sCharSet,  bCol, bLayer, bFormatText, bUseColor4Point, bUseColor4Line, bUseColor4Poly, dblFaktor, chkTransform, DreiPassPunkte, bGen3D, txtErsatz4Tab, bRawCode, bTransp ):    
+# ...
     import processing
     from processing.core.Processing import Processing
 
     
-
-
+# ...
+# ...
     delZielDat=[]
     for i in range(listDXFDatNam.count()):
         AktDXFDatNam=listDXFDatNam.item(i).text()
-
+# ...
         AktList,AktOpt,ProjektName, Kern =ProjDaten4Dat(AktDXFDatNam, bCol, bLayer, bZielSave, sOutForm)
         
-
+# ...
         rNode=QgsProject.instance().layerTreeRoot()
         for node in rNode.children():
             if str(type(node))  == "<class 'qgis._core.QgsLayerTreeGroup'>":
                 if node.name() == ProjektName:
                         rNode.removeChildNode(node)
       
-
+# ...
         if bZielSave:
             if sOutForm == "SHP":
                 for p in AktList:
@@ -399,21 +401,21 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
         QMessageBox.information(None, tr("Cancel"), tr("Please set target"))
         return None
     
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
     
-
-
+# ...
+# ...
     mLay=QgsVectorLayer('LineString?crs=EPSG:4326','' , 'memory')
     mem0Dat=EZUTempDir() + str(uuid.uuid4()) + '.shp'
     
-
-
-
-
+# ...
+# ...
+# ...
+# ...
     if QGIS_VERSION_INT < 31003:
         Antw=QgsVectorFileWriter.writeAsVectorFormat(mLay,mem0Dat,  None, mLay.crs(), "ESRI Shapefile")
     else:
@@ -425,33 +427,33 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
             Antw=QgsVectorFileWriter.writeAsVectorFormatV2(mLay, mem0Dat, QgsCoordinateTransformContext(), options)
 
    
-
+# ...
     if type(Antw) != tuple:
         Antw = Antw , "error by creating memorylayer" 
     
     
-
-
-
+# ...
+# ...
+# ...
     if Antw[0] != 0:
         addFehler(tr("Error create memorylayer: " + Antw[1]))
     else:
-
+# ...
         try:
-
+# ...
             os.remove(mem0Dat[0:-3] + 'qpj')
-        except:
+        except OSError:
             pass
         try:
             os.remove(mem0Dat[0:-3] + 'prj')
-
+# ...
             mLay=QgsVectorLayer(mem0Dat, '' , 'ogr')
         except OSError as e: 
             addFehler("delete memorylayer: %s - %s." % (e.filename,e.strerror)) 
 
-
+# ...
     memDat=EZUTempDir() + str(uuid.uuid4()) + '.shp'
-
+# ...
     if QGIS_VERSION_INT < 31003:
         Antw=QgsVectorFileWriter.writeAsVectorFormat(mLay,memDat,  None, mLay.crs(), "ESRI Shapefile")
     else:
@@ -464,17 +466,17 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
 
     
     qPrjDatName=memDat[0:-3] + 'qpj'
-
+# ...
     if not (os.path.exists(qPrjDatName)):
         qPrjDatName=memDat[0:-3] + 'prj'
 
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     crsArtQ3_1=QSettings().value('/Projections/defaultBehavior')
     crsArtQ3_2=QSettings().value('/app/projections/unknownCrsBehavior')
     QSettings().setValue('/Projections/defaultBehavior','useGlobal')
@@ -485,11 +487,11 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
     
 
     try:
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
         uiParent.FormRunning(True)
         uiParent.SetDatAktionGesSchritte(8)    
         uiParent.SetAktionText("")
@@ -498,8 +500,8 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
 
         Processing.initialize()
 
-
-
+# ...
+# ...
         uiParent.SetDatAktionGesSchritte(listDXFDatNam.count())
         for i in range(listDXFDatNam.count()):
             AktDXFDatNam=listDXFDatNam.item(i).text()
@@ -510,26 +512,26 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
 
             
             iface.mapCanvas().setRenderFlag( False )    
-
+# ...
                   
-
+# ...
             root = QgsProject.instance().layerTreeRoot()
             grpProjekt = root.addGroup( ProjektName)
             grpProjekt.setExpanded(True)
            
             okTransform=chkTransform
             if chkTransform and DreiPassPunkte == None:
-
+# ...
                 wldDat=os.path.splitext(AktDXFDatNam)[0] + ".wld"
                 if os.path.exists(wldDat):
                     p=[[],[],[]]
                     p[0], p[1], Fehler = ReadWldDat(wldDat)
                     if Fehler == None:
-
+# ...
                         if p[1] == None:
-
+# ...
                             p[0], p[1], p[2] = Helmert4Points(p[0], None)
-
+# ...
                         p[0], p[1], p[2] = Helmert4Points(p[0],p[1])
                         DreiPassPunkte = p
                     else:
@@ -538,12 +540,12 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
                 else:
                     okTransform=False
                     addFehler(wldDat + ": " + tr("file not found"))
-            Antw = EineDXF (uiParent, mLay.crs(), bZielSave, sOutForm, grpProjekt, AktList, Kern, AktOpt, AktDXFDatNam, zielPfadOrDatei, qPrjDatName, sCharSet, bLayer, bFormatText, bUseColor4Point,bUseColor4Line,bUseColor4Poly, dblFaktor, okTransform, DreiPassPunkte, bGen3D, txtErsatz4Tab, bRawCode, bCol)            
+            Antw = EineDXF (uiParent, mLay.crs(), bZielSave, sOutForm, grpProjekt, AktList, Kern, AktOpt, AktDXFDatNam, zielPfadOrDatei, qPrjDatName, sCharSet, bLayer, bFormatText, bUseColor4Point,bUseColor4Line,bUseColor4Poly, dblFaktor, okTransform, DreiPassPunkte, bGen3D, txtErsatz4Tab, bRawCode, bCol, bTransp)            
     except:
         subLZF ()
     
     
-
+# ...
     QSettings().setValue('/Projections/defaultBehavior',crsArtQ3_1)
     QSettings().setValue('/app/projections/unknownCrsBehavior',crsArtQ3_2)
     QSettings().setValue('/Projections/layerDefaultCrs',crsDefWert)
@@ -558,12 +560,12 @@ def DXFImporter(uiParent, sOutForm, listDXFDatNam, zielPfadOrDatei, bZielSave, s
     
     uiParent.FormRunning(False)
         
-def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, AktOpt, DXFDatNam, zielPfadOrDatei, qPrjDatName, sOrgCharSet, bLayer, bFormatText, bUseColor4Point,bUseColor4Line,bUseColor4Poly, dblFaktor,chkTransform, DreiPassPunkte, bGen3D, txtErsatz4Tab, bRawCode, bCol=False):
-
+def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, AktOpt, DXFDatNam, zielPfadOrDatei, qPrjDatName, sOrgCharSet, bLayer, bFormatText, bUseColor4Point,bUseColor4Line,bUseColor4Poly, dblFaktor,chkTransform, DreiPassPunkte, bGen3D, txtErsatz4Tab, bRawCode, bCol=False, bTransp=0.5):
+# ...
     import processing
     from processing.core.Processing import Processing
    
-
+# ...
     if sOutForm != "SHP" and sOutForm != "GPKG":
         errbox("Formatfehler: '" + sOutForm + "'")
         return False
@@ -572,15 +574,15 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
     sCharSet=sOrgCharSet
     myGroups={}
     
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     
-
-
+# ...
+# ...
     if ifAscii(DXFDatNam):
         korrDXFDatNam=DXFDatNam
     else:
@@ -596,18 +598,18 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
             optGCP = optGCP + " -gcp "
             for k in range(len(DreiPassPunkte[p])):
                 optGCP = optGCP + str(DreiPassPunkte[p][k][0]) + " " +  str(DreiPassPunkte[p][k][1]) + " "
-
+# ...
         if optGCP[-5:]=="-gcp ":
             optGCP=optGCP[:-5]
 
     zE=0
     uiParent.SetAktionGesSchritte(len(AktList))
     
-
+# ...
     if sOutForm == "GPKG":
         gpkgdat=zielPfadOrDatei+Kern+'.gpkg'
         
-
+# ...
         if bZielSave:
             korrGPKGDatNam=gpkgdat    
         else:
@@ -630,11 +632,11 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
             gpkgTable=Kern+v
 
         
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
         if sOutForm == "SHP":
             if bZielSave:
                 korrSHPDatNam=(EZUTempDir() + str(uuid.uuid4()) + '.shp') 
@@ -645,28 +647,28 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
 
         try:
             if sOutForm == "SHP":
-
-
+# ...
+# ...
                 _nlt_part, _sql_part = _OGR_SQL_LOOKUP[v]
                 opt = '-skipfailures ' + AktOpt + ' ' + _nlt_part + ' ' + optGCP + ' ' + _sql_part      
-
-
-
+# ...
+# ...
+# ...
                 if bCol:
                     opt = opt + ' -dim 2 '
                 elif bGen3D:
                     opt = opt + ' -dim 3 '
 
-
+# ...
                 pList={'INPUT':korrDXFDatNam,'OPTIONS':opt,'OUTPUT': korrSHPDatNam}
                 pAntw=processing.run('gdal:convertformat',pList) 
 
                 if os.path.exists(korrSHPDatNam): bKonvOK = True
             
             if sOutForm == "GPKG":
-
+# ...
                 if sCharSet == "System":
-
+# ...
                     try:
                         ogrCharSet = locale.getencoding()   
                     except AttributeError:
@@ -677,22 +679,22 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
  
                 opt = '-append -update --config DXF_ENCODING "' + ogrCharSet + '" '
                 
-
-
-
+# ...
+# ...
+# ...
                 _crs_proj = mLay_crs.toProj() if hasattr(mLay_crs, "toProj") else mLay_crs.toProj4()
                 if _crs_proj != "":
                     opt = opt + '-a_srs "' + _crs_proj + '" '
                 
-
+# ...
                 if bRawCode:
                     opt = opt + '--config DXF_INCLUDE_RAW_CODE_VALUES TRUE '
-
-
-
+# ...
+# ...
+# ...
                 _nlt_part, _sql_part = _OGR_SQL_LOOKUP[v]
                 opt = opt + AktOpt + ' ' + _nlt_part + ' ' + optGCP + ' ' + _sql_part + ' -nln "' + gpkgTable + '"'        
-
+# ...
                 if bCol:
                     opt = opt + ' -dim 2 '
                 elif bGen3D:
@@ -700,13 +702,13 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
                 
                 pList={'INPUT':korrDXFDatNam,'OPTIONS':opt,'OUTPUT': korrGPKGDatNam}
                 pAntw=processing.run('gdal:convertformat',pList) 
-
-
+# ...
+# ...
                 if os.path.exists(korrGPKGDatNam):bKonvOK = True 
                
         except Exception as e:
-
-
+# ...
+# ...
             import traceback
             addFehler(
                 tr("Error processing: ") + DXFDatNam + "\n"
@@ -719,13 +721,13 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
             addFehler(tr("process 'gdalogr:convertformat' could not start please restart QGIS"))
         else:
             if sOutForm == "SHP":
-
-
+# ...
+# ...
                 aktShapeName=korrSHPDatNam
                 korrSHPDatNam=(EZUTempDir() + str(uuid.uuid4()) + '.shp') 
-
+# ...
                 
-
+# ...
                 if os.path.exists(qPrjDatName) : 
                     copyfile (qPrjDatName,aktShapeName[0:-3]+"qpj")
                     copyfile (qPrjDatName,aktShapeName[0:-3]+"prj")
@@ -737,23 +739,23 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
                 if sOutForm == "SHP":
                     attTableEdit(sOutForm,korrSHPDatNam,bFormatText,sCharSet, txtErsatz4Tab)
                     if korrSHPDatNam != shpdat:
-
+# ...
                         move(korrSHPDatNam,shpdat)
                         for rest in glob(korrSHPDatNam[0:-4] + '.*'):
                             move(rest,shpdat[0:-4] + rest[-4:])
 
-
-
+# ...
+# ...
                     
-
+# ...
                     if os.path.exists(qPrjDatName) : 
                         copyfile (qPrjDatName,aktShapeName[0:-3]+"qpj")
                         copyfile (qPrjDatName,aktShapeName[0:-3]+"prj")
                     Layer = QgsVectorLayer(shpdat, "entities"+v,"ogr") 
 
                  
-
-
+# ...
+# ...
                     Layer.setProviderEncoding(sCharSet)
                     Layer.dataProvider().setEncoding(sCharSet) 
                 
@@ -765,27 +767,27 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
                     if Layer.featureCount() < 0: Layer=None 
 
                 if Layer:
-
+# ...
                     bLayerMitDaten = False
                     if Layer.featureCount() > 0:
                         koo=Layer.extent()
                         if koo.xMinimum() == 0 and koo.yMinimum() == 0 and koo.xMaximum() == 0 and koo.yMaximum() == 0:
-
+# ...
                             addHinweis("Empty coordinates for " + opt )
                         else:
                             bLayerMitDaten  = True
                     else:
                         addHinweis("No entities for " + opt )
 
-
+# ...
                     if bLayerMitDaten:
                         if not bLayer:
-
+# ...
                             Layer = QgsProject.instance().addMapLayer(Layer, False) 
 
                             ml=grpProjekt.addLayer(Layer)
                             ml.setExpanded(False)
-                            Rend=kat4Layer(Layer, bUseColor4Line, bUseColor4Poly)
+                            Rend=kat4Layer(Layer, bUseColor4Line, bUseColor4Poly, bTransp)
                             if Rend is not None:
                                 Layer.setRenderer(Rend)
                             else:
@@ -798,7 +800,7 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
                                 Layer.loadNamedStyle(qmldat)
 
                         else:
-
+# ...
                             fni = Layer.dataProvider().fieldNameIndex('Layer')
                             unique_values = Layer.dataProvider().uniqueValues(fni)
                             zL=0
@@ -814,8 +816,8 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
                                 zL=zL+1
                                 if sOutForm == "SHP":
                                     Layer = QgsVectorLayer(shpdat, AktLayerNam+'('+v+')',"ogr")
-
-
+# ...
+# ...
                                     Layer.setProviderEncoding(sCharSet)
                                     Layer.dataProvider().setEncoding(sCharSet)   
                                     if OrgLayerNam == NULL:
@@ -890,9 +892,9 @@ def EineDXF(uiParent, mLay_crs, bZielSave, sOutForm, grpProjekt,AktList, Kern, A
                                     rule.setSymbol(symbol)
                                     rule.appendChild(rule) 
                                     Layer.setRenderer(renderer)
-                                    Layer.setOpacity(0.5)
+                                    Layer.setOpacity(bTransp)
                         
-
+# ...
                         if sOutForm == "SHP":
                             Layer.saveNamedStyle (qmldat)
                         else:

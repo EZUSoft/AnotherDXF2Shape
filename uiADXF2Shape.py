@@ -16,9 +16,9 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
-
-
-
+# ...
+# ...
+# ...
 
 import os
 import sys
@@ -31,7 +31,7 @@ from qgis.PyQt.QtWidgets import QApplication, QMessageBox, QDialog, QTableWidget
 from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication,Qt
 
 try:
-
+# ...
     from .qt_compat import (
         QT6, exec_dialog, DontResolveSymlinks, ShowDirsOnly, Close, MsgBox_Yes, MsgBox_No
     )
@@ -40,7 +40,7 @@ try:
     from .clsDXFTools import DXFImporter
     from .TransformTools import *
 except ImportError:
-
+# ...
     from qt_compat import (
         QT6, exec_dialog, DontResolveSymlinks, ShowDirsOnly, Close, MsgBox_Yes, MsgBox_No
     )
@@ -50,9 +50,9 @@ except ImportError:
     from TransformTools import *
 
 
-
+# ...
 if QT6:
-
+# ...
     import encodings
     def getAvailableCharsets():
         common_codes = ['utf-8', 'utf-16', 'latin_1', 'cp1252', 'ascii']
@@ -60,7 +60,7 @@ if QT6:
                             if enc not in common_codes])
         return ['System'] + common_codes + all_codes
 else:
-
+# ...
     from qgis.PyQt.QtCore import QTextCodec
     def getAvailableCharsets():
         system_entry = ['System']
@@ -71,24 +71,25 @@ else:
 
 
 
-
+# ...
 try:
     import gdal
-except:
+except ImportError:
     pass
- 
+    
+   
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'uiADXF2Shape.ui'))
 
 
 class uiADXF2Shape(QDialog, FORM_CLASS):
     def __init__(self, parent=None):
-
+# ...
         super(uiADXF2Shape, self).__init__(parent)
         
-
+# ...
         self.plugin_dir = os.path.dirname(__file__)
-
+# ...
         locale = QSettings().value('locale/userLocale')
         if locale is None or locale == '':
             locale = 'en'
@@ -108,6 +109,8 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         self.chkSHP.clicked.connect(self.chkSHP_clicked)
         self.chkGPKG.clicked.connect(self.chkGPKG_clicked)
         self.chk3D.clicked.connect(self.chk3D_clicked)
+        self.transpSlider.valueChanged.connect(self.transpSlider_changed)
+        self.chkAutoPath.clicked.connect(self.chkAutoPath_clicked)
         self.listDXFDatNam.currentRowChanged.connect(self.wld4listDXFDatNam)
         self.chkTransform.clicked.connect(self.chkTransform_clicked) 
         self.optTParam.clicked.connect(self.ManageTransformSettings) 
@@ -126,7 +129,7 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         self.btnStart.clicked.connect(self.btnStart_clicked)          
         self.btnReset.clicked.connect(self.btnReset_clicked)  
  
-
+# ...
         LastDay = date(2023, 5, 19)
         if (date.today() > LastDay):
             self.btnDonate.setVisible(False)
@@ -200,9 +203,9 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
             self.lbT4Wld.setText(wldname + ": " + self.tr("file not found"))
     
     def btnPastePoints_clicked(self):
-
-
-
+# ...
+# ...
+# ...
 
         try:
             clipboard = QApplication.clipboard()
@@ -212,7 +215,7 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
                 msgbox(self.tr("Clipboard is empty"))
                 return
 
-
+# ...
             lines = clipboard_text.strip().split("\n") 
             points = [] 
             for line in lines:
@@ -357,17 +360,17 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
 
 
     def SetzeVoreinstellungen(self):
-
+# ...
         self.ManageTransformSettings()
         s = QSettings("EZUSoft", fncProgKennung())
 
-
+# ...
         SaveWidth = int(s.value("SaveWidth", "0"))
         SaveHeight = int(s.value("SaveHeight", "0"))
         if SaveWidth > self.minimumWidth() and SaveHeight > self.minimumHeight():
             self.resize(SaveWidth, SaveHeight)
 
-
+# ...
         self.chkRawCode.setChecked(True if s.value("bRawCode", "Nein") == "Ja" else False)
         self.chkCol.setChecked(True if s.value("bGenCol", "Nein") == "Ja" else False)
         self.chkLay.setChecked(True if s.value("bGenLay", "Ja") == "Ja" else False)
@@ -377,49 +380,52 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         self.chkUseColor4Poly.setChecked(True if s.value("bUseColor4Poly", "Nein") == "Ja" else False)
         self.chk3D.setChecked(True if s.value("bGen3D", "Nein") == "Ja" else False)
         self.chk3D_clicked()
+        self.transpSlider.setValue(int(s.value("iTransp", 50)))
+        self.transpSlider_changed()
         self.chkSHP.setChecked(True if s.value("bGenSHP", "Nein") == "Ja" else False)
         self.chkSHP_clicked()
         self.chkGPKG.setVisible(True)
         self.chkGPKG.setChecked(True if s.value("bGenGPKG", "Nein") == "Ja" else False)
         self.chkGPKG_clicked()
-
-
+        self.chkAutoPath.setChecked(True if s.value("bAutoPath", "Nein") == "Ja" else False)
+        self.chkAutoPath_clicked()
+# ...
         iCodePage = int(s.value("iCodePage", 0))
 
-
+# ...
         self.cbCharSet.clear()
         self.cbCharSet.addItems(getAvailableCharsets())
 
-
+# ...
         from qgis.PyQt.QtWidgets import QComboBox
 
-
+# ...
         self.cbCharSet.setEditable(True)
 
-
+# ...
         if QT6:
-
+# ...
             self.cbCharSet.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         else:
-
+# ...
             self.cbCharSet.setInsertPolicy(QComboBox.NoInsert)
 
-
+# ...
         self.cbCharSet.completer().setFilterMode(Qt.MatchFlag.MatchContains)
 
 
-
+# ...
         if 0 <= iCodePage < self.cbCharSet.count():
             self.cbCharSet.setCurrentIndex(iCodePage)
         else:
             self.cbCharSet.setCurrentIndex(0)  
+# ...
 
-
-
+# ...
         self.txtFaktor.setText('1.3')
         self.txtErsatz4Tab.setText(' | ')
 
-
+# ...
         try:
             self.lbGDAL.setText(gdal.VersionInfo("GDAL_RELEASE_DATE"))
         except:
@@ -432,6 +438,12 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         if self.chkTransform.isChecked():
             self.tabSetting.setCurrentIndex(1)
     
+    def transpSlider_changed(self, value=None):
+# ...
+        if value is None:
+            value = self.transpSlider.value()
+        self.lbTranspVal.setText(str(value) + " %")
+
     def chk3D_clicked(self):
         s = QSettings("EZUSoft", fncProgKennung())    
         bGen3D = self.chk3D.isChecked()
@@ -442,16 +454,36 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
             self.txtZielPfad.setText(s.value("lastSHPorGPKGDir", "."))
         bGenSHP = self.chkSHP.isChecked()
         bGenGPKG = self.chkGPKG.isChecked()
-        self.lbOutput.setEnabled(bGenSHP or bGenGPKG)      
-        self.txtZielPfad.setEnabled(bGenSHP or bGenGPKG)      
-        self.browseZielPfadOrDatei.setEnabled(bGenSHP or bGenGPKG) 
+        bAutoPath = self.chkAutoPath.isChecked()
+        
+        self.lbOutput.setEnabled(False)      
+        self.txtZielPfad.setEnabled(False)      
+        self.browseZielPfadOrDatei.setEnabled(False) 
+        self.chkAutoPath.setEnabled(False)
         if bGenSHP or bGenGPKG:
-            self.txtZielPfad.setPlaceholderText(self.tr("Specify destination path")) 
-            self.lbOutput.setText(self.tr("Output path"))
+            self.chkAutoPath.setEnabled(True)
+            if bAutoPath:
+                self.txtZielPfad.setText("")       
+                self.txtZielPfad.setPlaceholderText(self.tr("Path is set automatically"))
+                
+                if self.listDXFDatNam.count() > 0:   
+                     self.txtZielPfad.setText(os.path.dirname(self.listDXFDatNam.item(0).text()))
+                
+            else:
+                self.lbOutput.setEnabled(True)
+                self.txtZielPfad.setEnabled(True)
+                self.browseZielPfadOrDatei.setEnabled(True)
+                self.txtZielPfad.setPlaceholderText(self.tr("Specify destination path")) 
+                self.lbOutput.setText(self.tr("Output path"))
         else:
             self.txtZielPfad.setPlaceholderText("") 
             self.lbOutput.setText("") 
     
+    def chkAutoPath_clicked(self):
+        s = QSettings("EZUSoft", fncProgKennung())    
+        bAutoPath = self.chkAutoPath.isChecked()
+        self.SHPorGPKG()  
+        
     def chkSHP_clicked(self):
         if self.chkSHP.isChecked() and self.chkGPKG.isChecked():
             self.chkGPKG.setChecked(False) 
@@ -482,7 +514,8 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         if Anz > 0:
             self.listDXFDatNam.item(0).setSelected(True)
             self.wld4listDXFDatNam()
-
+        self.SHPorGPKG()
+        
     def browseZielPfadOrDatei_clicked(self):
         s = QSettings("EZUSoft", fncProgKennung())
         lastSHPorGPKGDir = s.value("lastSHPorGPKGDir", ".")           
@@ -503,11 +536,13 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         s.setValue("bGenSHP", "Ja" if self.chkSHP.isChecked() == True else "Nein")
         s.setValue("bGenGPKG", "Ja" if self.chkGPKG.isChecked() == True else "Nein")
         s.setValue("bGen3D", "Ja" if self.chk3D.isChecked() == True else "Nein")
+        s.setValue("bAutoPath", "Ja" if self.chkAutoPath.isChecked() == True else "Nein")
         s.setValue("bFormatText", "Ja" if self.chkUseTextFormat.isChecked() == True else "Nein")
         s.setValue("bUseColor4Point", "Ja" if self.chkUseColor4Point.isChecked() == True else "Nein")
         s.setValue("bUseColor4Line", "Ja" if self.chkUseColor4Line.isChecked() == True else "Nein")
         s.setValue("bUseColor4Poly", "Ja" if self.chkUseColor4Poly.isChecked() == True else "Nein")
         s.setValue("iCodePage", self.cbCharSet.currentIndex())
+        s.setValue("iTransp", self.transpSlider.value())
          
     def btnDonate_clicked(self):
         sLink = 'https://www.makobo.de/links/Donate_AnotherDXF2Shape.php?id=' + fncBrowserID()
@@ -586,7 +621,8 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
                           self.chkUseColor4Point.isChecked(), self.chkUseColor4Line.isChecked(), 
                           self.chkUseColor4Poly.isChecked(), dblFaktor, 
                           self.chkTransform.isChecked(), DreiPassPunkte, 
-                          self.chk3D.isChecked(), self.txtErsatz4Tab.text(), self.chkRawCode.isChecked())
+                          self.chk3D.isChecked(), self.txtErsatz4Tab.text(), self.chkRawCode.isChecked(),
+                          self.transpSlider.value() / 100.0)  
         CheckVersion (int(time.perf_counter() - start))
         self.FormRunning(False)
           
@@ -630,6 +666,7 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
         Anz(self.browseDXFDatei);Anz(self.browseZielPfadOrDatei)
         Anz(self.listDXFDatNam);Anz(self.txtZielPfad)
         Anz(self.chkCol); Anz(self.chkLay); Anz(self.chkSHP)
+        Anz(self.lbTransp); Anz(self.transpSlider); Anz(self.lbTranspVal)
         Anz(self.chkGPKG)
         Anz(self.lbFaktor);Anz(self.txtFaktor);Anz(self.txtErsatz4Tab)
         
@@ -646,7 +683,7 @@ class uiADXF2Shape(QDialog, FORM_CLASS):
             self.lbDatAktion.show()
             self.pgDatBar.setValue(0) 
             self.AktDatSchritt = 0 
-
+# ...
             self.chkSHP_clicked()
             self.chkGPKG_clicked()
         else:

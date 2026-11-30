@@ -16,10 +16,10 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
-
-
-
-
+# ...
+# ...
+# ...
+# ...
 try:
     from .fnc4all import *
     from .fnc4ADXF2Shape import *
@@ -34,9 +34,9 @@ def tr(message):
     return QCoreApplication.translate('@default', message)
         
 def ReadWldDat(wldname):
-
-
-
+# ...
+# ...
+# ...
     p1=None;p2=None;Fehler=None
     try:
         if not os.path.exists(wldname):
@@ -65,7 +65,7 @@ def ReadWldDat(wldname):
                     Fehler = tr("wrong 'To' syntax in line: ") + str(zNum)
                     return None, None, Fehler
                 
-
+# ...
                 for d in [qKoo[0],qKoo[1],zKoo[0],zKoo[1]]:
                     try:
                         d =float(d)
@@ -92,7 +92,7 @@ def ReadWldDat(wldname):
     
 def Helmert4Points (p1,p2):
     def WinSysToGeo (BogMass):
-
+# ...
         Pi = math.atan(1) * 4
         return 200 / Pi * BogMass
     def MittelWert (pArr):
@@ -130,12 +130,12 @@ def Helmert4Points (p1,p2):
         return maxX, maxY        
        
     if p2==None:
-
+# ...
         p2=deepcopy(p1) ;p3=deepcopy(p1)
         p2[0][0] = p1[0][0] + 1000.0; p2[1][0] = p1[1][0]+1000.0
         p3[0][1] = p1[0][1] + 1000.0; p2[1][1] = p1[1][1]+1000.0
     else:
-
+# ...
         qKooArray = [p1[0],p2[0]]
         zKooArray = [p1[1],p2[1]]
         maxX,maxY=Max_xy(qKooArray)
@@ -152,11 +152,11 @@ def Helmert4Points (p1,p2):
         masst = math.sqrt(a1 ** 2 + b1 ** 2)
         dX = zXs - a1 * qXs + b1 * qYs
         dY = zYs - a1 * qYs - b1 * qXs
-
+# ...
         p3[1][0] = dX + a1 * p3[0][0] - b1 * p3[0][1]
         p3[1][1] = dY + p3[0][0] * b1 + p3[0][1] * a1
-
-
+# ...
+# ...
     return p1, p2, p3
 
 

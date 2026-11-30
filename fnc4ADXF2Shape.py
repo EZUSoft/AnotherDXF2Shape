@@ -16,18 +16,18 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 import sys
 
 try:
-
+# ...
     from .fnc4all import *
     from .qt_compat import (
         QUrl, QByteArray,
@@ -36,7 +36,7 @@ try:
         exec_dialog, QTimer
     )
 except ImportError:
-
+# ...
     from fnc4all import *
     from qt_compat import (
         QUrl, QByteArray,
@@ -66,7 +66,7 @@ def CheckVersion(zeit=0, debug=False):
         loop = QEventLoop()
         reply.finished.connect(loop.quit)
 
-
+# ...
         timer = QTimer()
         timer.setSingleShot(True)
 
@@ -79,12 +79,12 @@ def CheckVersion(zeit=0, debug=False):
         timer.timeout.connect(_on_timeout)
         timer.start(3000)   
 
-
+# ...
         exec_dialog(loop)
 
         timer.stop()
 
-
+# ...
         error_code = reply.error()
 
         if hasattr(QNetworkReply, 'NetworkError'):
@@ -134,8 +134,8 @@ def fncCGFensterTitel(intCG=None):
 
 
 def DecodeDXFUTF(aktText):
-
-
+# ...
+# ...
     a = ""
     s = aktText
     while (s.upper().find('\\U+') != -1):

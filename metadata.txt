@@ -17,8 +17,14 @@ supportsQt6=True # 16.03.26 entgegen der offiziellen Meinung notwendig
 experimental=False
 
 description=Add DXF to QGIS , optional georeferencing, optional convert DXF to Shape/GeoPackage
-version=1.4.5
-changelog=08.05.26 V1.4.5: 
+version=1.4.7
+changelog=25.11.26 V1.4.7: 
+	- The opacity of all imported layers, based on user input
+	
+	08.05.26 V1.4.6: 
+	- Optional target path from DXF
+
+    08.05.26 V1.4.5: 
 	- Adjustments for Artificial Stupidity
 	
 	24.03.26 V1.4.3: 

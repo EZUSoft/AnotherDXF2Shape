@@ -16,13 +16,13 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
+# ...
 
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
 
 
 from qgis.PyQt import QtCore

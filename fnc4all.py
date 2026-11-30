@@ -16,38 +16,39 @@ AnotherDXF2Shape: Convert DXF to shape and add to QGIS
  ***************************************************************************/
 """
 
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
 from qgis.core import QgsProject, QgsMessageLog, Qgis
 
 try:
-
+# ...
     from qgis.utils import os, sys
     from qgis.PyQt.QtCore import QSettings
     from qgis.PyQt.QtWidgets import QApplication, QMessageBox
 except ImportError:
-
+# ...
     import os
     import sys
     QSettings = None
@@ -65,9 +66,9 @@ import tempfile
 import codecs
 from glob import glob
 
-
-
-
+# ...
+# ...
+# ...
 def myQGIS_VERSION_INT():
     try:
         return Qgis.QGIS_VERSION_INT
@@ -75,9 +76,9 @@ def myQGIS_VERSION_INT():
         return 0
 
 
-
-
-
+# ...
+# ...
+# ...
 def NodeFindByFullName(FullNode, Start=None):
     if Start is None:
         Start = QgsProject.instance().layerTreeRoot()
@@ -96,9 +97,9 @@ def NodeFindByFullName(FullNode, Start=None):
 
 
 def NodeCreateByFullName(FullNode, Start=None):
-
-
-
+# ...
+# ...
+# ...
     ToDo = 0
     if Start is None:
         Start = QgsProject.instance().layerTreeRoot()
@@ -142,18 +143,18 @@ def NodeRemoveByFullName(FullNode, Start=None):
     return False
 
 
-
-
-
+# ...
+# ...
+# ...
 def toUnicode(text):
     if text is None:
         return ""
     return str(text)
 
 
-
-
-
+# ...
+# ...
+# ...
 glFehlerListe = []
 glHinweisListe = []
 
@@ -181,18 +182,18 @@ def resetHinweis():
     glHinweisListe = []
 
 
-
-
-
+# ...
+# ...
+# ...
 def fncPluginVersion():
     config = ConfigParser()
     config.read(os.path.join(os.path.dirname(__file__), 'metadata.txt'))
     return config.get('general', 'version')
 
 
-
-
-
+# ...
+# ...
+# ...
 def subLZF(Sonstiges=None):
     exc_type, exc_obj, exc_tb = sys.exc_info()
     try:
@@ -201,7 +202,7 @@ def subLZF(Sonstiges=None):
             ("\t" + Sonstiges if Sonstiges else ""),
             'EZUSoft:Error'
         )
-    except Exception:
+    except (TypeError, ValueError, RuntimeError):
         pass
 
     addFehler(
@@ -231,7 +232,7 @@ def errbox (text,p=None):
     QMessageBox.critical(None, "PlugIn Error", cut4view(su))
     try:
         QgsMessageLog.logMessage( su, u'EZUSoft:Error' )
-    except:
+    except (TypeError, ValueError, RuntimeError):
         pass
 
 
@@ -241,7 +242,7 @@ def msgbox (text):
     QMessageBox.information(None, "PlugIn Hinweis", cut4view(su))
     try:
         QgsMessageLog.logMessage( su, u'EZUSoft:Hinweise' )
-    except:
+    except (TypeError, ValueError, RuntimeError):
         pass
 
 def errlog(text, DebugMode = False):
@@ -251,7 +252,7 @@ def errlog(text, DebugMode = False):
     
     try:
         QgsMessageLog.logMessage( su, u'EZUSoft:Fehler' )
-    except:
+    except (TypeError, ValueError, RuntimeError):
         pass
 
 def EZUTempClear(All=None):
@@ -277,10 +278,10 @@ def EZUTempClear(All=None):
                 Feh+=1
                 
     return Loe, Feh
-
+# ...
 
 def EZUTempDir():
-
+# ...
     tmp=(tempfile.gettempdir()).replace("\\","/") + "/{D5E6A1F8-392F-4241-A0BD-5CED09CFABC7}/"
     if not os.path.exists(tmp):
         os.makedirs(tmp) 
@@ -295,14 +296,14 @@ def debuglog(text,DebugMode=False):
         su= toUnicode(text)   
         try:
             QgsMessageLog.logMessage( su, 'EZUSoft:Debug' )
-        except:
+        except (TypeError, ValueError, RuntimeError):
             pass
 
 def hinweislog(text,p=None):
         su= toUnicode(text)   
         try:
             QgsMessageLog.logMessage( su, 'EZUSoft:Comments' )
-        except:
+        except (TypeError, ValueError, RuntimeError):
             pass
     
 def printlog(text,p=None):
@@ -344,14 +345,14 @@ def ifAscii(uText):
         return False 
     
 def toUTF8(uText):
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     try:
         a=""
         for char in uText:
@@ -380,8 +381,8 @@ def fncMakeDatName (OrgName):
     return v.replace("//","/")
 
 def qXDatAbsolute2Relativ(tmpDat, qlrDat, PathAbsolute):
-
-
+# ...
+# ...
         subPath=fncMakeDatName(PathAbsolute + "/") 
         iDatNum = open(tmpDat)
         oDatNum = open(qlrDat,"w")
@@ -395,10 +396,10 @@ def qXDatAbsolute2Relativ(tmpDat, qlrDat, PathAbsolute):
         os.remove(tmpDat)
 
 def fncUniDatReadAll23(DatName,sEncode):
-
-
-
-
+# ...
+# ...
+# ...
+# ...
     tmp = open(DatName, "r", encoding=sEncode)
 
     tmpArray =tmp.readlines()
@@ -406,10 +407,10 @@ def fncUniDatReadAll23(DatName,sEncode):
     return tmpArray
 
 def subUniDatWriteAll23(DatName, Art, zArray,sEncode):
-
-
-
-
+# ...
+# ...
+# ...
+# ...
 
     tmp = open(DatName, Art, encoding=sEncode)
 
